@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Front Camera Live</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000; /* Black background */
+            overflow: hidden; /* Scroll bar hatane ke liye */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            width: 100vw;
+        }
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Video poora screen cover karega */
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Element -->
+    <video id="video" autoplay playsinline muted></video>
+
+    <script>
+        // Camera Access Function
+        function startCamera() {
+            const constraints = {
+                video: { 
+                    facingMode: "user", // Front Camera ke liye
+                    width: { ideal: 1920 },
+                    height: { ideal: 1080 }
+                },
+                audio: false // Audio band rakha hai taaki sirf video focus rahe
+            };
+
+            navigator.mediaDevices.getUserMedia(constraints)
+                .then(function(stream) {
+                    const video = document.getElementById('video');
+                    video.srcObject = stream;
+                    console.log("Camera Access Granted - Live View On");
+                })
+                .catch(function(err) {
+                    console.error("Camera Access Denied:", err);
+                    alert("Camera access dena zaroori hai live dekhne ke liye.");
+                });
+        }
+
+        // Page load hote hi camera start karega
+        window.addEventListener('load', startCamera);
+    </script>
+</body>
+</html>
